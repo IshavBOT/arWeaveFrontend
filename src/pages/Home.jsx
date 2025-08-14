@@ -1,14 +1,18 @@
 import { ReactLenis } from '../components/ReactLenis'
 import FloatingNav from '../components/FloatingNav'
+import Loader from '../components/Loader'
 import {
   motion as Motion,
   useMotionTemplate,
+  useMotionValue,
+  useSpring,
   useScroll,
   useTransform,
 } from "framer-motion"
 import { SiSpacex } from "react-icons/si"
 import { FiMapPin } from "react-icons/fi"
 import { useRef } from "react"
+import Card from '../components/Card'
 
 /**
  * MAIN COMPONENT
@@ -19,7 +23,9 @@ export const SmoothScrollHero = () => {
       <ReactLenis root options={{ lerp: 0.05 }}>
         <FloatingNav />
         <Hero />
-        <Schedule />
+        <FeaturesSection />
+        <Loader />
+        {/* <Schedule /> */}
       </ReactLenis>
     </div>
   );
@@ -42,6 +48,8 @@ const Hero = () => {
     </div>
   );
 };
+
+
 
 const CenterImage = () => {
   const { scrollY } = useScroll();
@@ -70,7 +78,7 @@ const CenterImage = () => {
         backgroundSize,
         opacity,
         backgroundImage:
-          "url(https://images.unsplash.com/photo-1460186136353-977e9d6085a1?q=80&w=2670&auto=format&fit=crop)",
+          "url(https://images.unsplash.com/photo-1639322537228-f710d846310a?q=80&w=1332&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D)",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",
       }}
@@ -85,28 +93,28 @@ const ParallaxImages = () => {
   return (
     <div className="mx-auto max-w-5xl px-4 pt-[200px]">
       <ParallaxImg
-        src="https://images.unsplash.com/photo-1484600899469-230e8d1d59c0?q=80&w=2670&auto=format&fit=crop"
+        src="https://plus.unsplash.com/premium_photo-1675333925833-504b1bbaa4c4?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTd8fGJpdGNvaW58ZW58MHx8MHx8fDA%3D"
         alt="Launch 1"
         start={-200}
         end={200}
         className="w-1/3"
       />
       <ParallaxImg
-        src="https://images.unsplash.com/photo-1446776709462-d6b525c57bd3?q=80&w=2670&auto=format&fit=crop"
+        src="https://images.unsplash.com/photo-1674027444485-cec3da58eef4?q=80&w=1332&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
         alt="Launch 2"
         start={200}
         end={-250}
         className="mx-auto w-2/3"
       />
       <ParallaxImg
-        src="https://images.unsplash.com/photo-1541185933-ef5d8ed016c2?q=80&w=2370&auto=format&fit=crop"
+        src="https://images.unsplash.com/photo-1625314887424-9f190599bd56?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8cm9ib3R8ZW58MHx8MHx8fDA%3D"
         alt="Satellite 1"
         start={-200}
         end={200}
         className="ml-auto w-1/3"
       />
       <ParallaxImg
-        src="https://images.unsplash.com/photo-1494022299300-899b96e49893?q=80&w=2670&auto=format&fit=crop"
+        src="https://plus.unsplash.com/premium_photo-1679756098899-8bb057b6acf6?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8YmxhY2slMjBkYXRhfGVufDB8fDB8fHww"
         alt="Satellite 2"
         start={0}
         end={-500}
@@ -141,49 +149,63 @@ const ParallaxImg = ({ className, alt, src, start, end }) => {
 };
 
 /**
- * SCHEDULE SECTION
+ * FEATURES SECTION
  */
-const Schedule = () => {
+const FeaturesSection = () => {
+  const features = [
+    { title: "AI-Powered Agents", icon: "🤖", desc: "Self-operating agents capable of making intelligent decisions." },
+    { title: "Blockchain Security", icon: "🔗", desc: "Immutable, trustless record-keeping for all agent actions." },
+    { title: "Arweave Storage", icon: "📦", desc: "Permanent, decentralized storage of agent data." },
+    { title: "Agent-to-Agent Communication", icon: "💬", desc: "Secure peer-to-peer information exchange between agents." },
+    { title: "Task Automation", icon: "⚙️", desc: "Automates repetitive workflows to save time and reduce errors." },
+    { title: "Scalable Architecture", icon: "📈", desc: "Easily scale the system to handle growing workloads." },
+  ];
+
   return (
-    <section
-      id="launch-schedule"
-      className="mx-auto max-w-5xl px-4 py-48 text-white"
-    >
-      <Motion.h1
-        initial={{ y: 48, opacity: 0 }}
-        whileInView={{ y: 0, opacity: 1 }}
-        transition={{ ease: "easeInOut", duration: 0.75 }}
-        className="mb-20 text-4xl font-black uppercase text-zinc-50"
-      >
-        Launch Schedule
-      </Motion.h1>
-      <ScheduleItem title="NG-21" date="Dec 9th" location="Florida" />
-      <ScheduleItem title="Starlink" date="Dec 20th" location="Texas" />
-      <ScheduleItem title="Starlink" date="Jan 13th" location="Florida" />
-      <ScheduleItem title="Turksat 6A" date="Feb 22nd" location="Florida" />
-      <ScheduleItem title="NROL-186" date="Mar 1st" location="California" />
-      <ScheduleItem title="GOES-U" date="Mar 8th" location="California" />
-      <ScheduleItem title="ASTRA 1P" date="Apr 8th" location="Texas" />
+    <section className="mx-auto max-w-6xl px-4 py-24 text-white grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      {features.map((f, i) => (
+        <TiltCard key={i} title={f.title} icon={f.icon} desc={f.desc} />
+      ))}
     </section>
   );
 };
 
-const ScheduleItem = ({ title, date, location }) => {
+const TiltCard = ({ title, icon, desc }) => {
+  const ref = useRef(null);
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const xSpring = useSpring(x);
+  const ySpring = useSpring(y);
+  const transform = useMotionTemplate`rotateX(${xSpring}deg) rotateY(${ySpring}deg)`;
+
+  const handleMouseMove = (e) => {
+    if (!ref.current) return;
+    const rect = ref.current.getBoundingClientRect();
+    const mouseX = (e.clientX - rect.left) * 32.5;
+    const mouseY = (e.clientY - rect.top) * 32.5;
+    const rX = (mouseY / rect.height - 16.25) * -1;
+    const rY = mouseX / rect.width - 16.25;
+    x.set(rX);
+    y.set(rY);
+  };
+
   return (
     <Motion.div
-      initial={{ y: 48, opacity: 0 }}
-      whileInView={{ y: 0, opacity: 1 }}
-      transition={{ ease: "easeInOut", duration: 0.75 }}
-      className="mb-9 flex items-center justify-between border-b border-zinc-800 px-3 pb-9"
+      ref={ref}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={() => { x.set(0); y.set(0); }}
+      style={{ transformStyle: "preserve-3d", transform }}
+      className="relative h-60 w-full rounded-xl bg-to-br from-white to-violet-300 cursor-pointer"
+      // className="relative h-60 w-full rounded-xl bg-white/10 backdrop-blur-md transition-all duration-300 hover:backdrop-blur-xl hover:bg-white/20"
     >
-      <div>
-        <p className="mb-1.5 text-xl text-zinc-50">{title}</p>
-        <p className="text-sm uppercase text-zinc-500">{date}</p>
+      <div
+        style={{ transform: "translateZ(75px)", transformStyle: "preserve-3d" }}
+        className="absolute inset-4 p-6 rounded-xl bg-black shadow-lg flex flex-col items-center justify-center text-center"
+      >
+        <div style={{ transform: "translateZ(50px)" }} className="text-4xl mb-4">{icon}</div>
+        <h3 style={{ transform: "translateZ(40px)" }} className="text-lg font-bold">{title}</h3>
+        <p style={{ transform: "translateZ(30px)" }} className="text-sm text-slate-600">{desc}</p>
       </div>
-      <div className="flex items-center gap-1.5 text-end text-sm uppercase text-zinc-500">
-        <p>{location}</p>
-        <FiMapPin />
-      </div>
-          </Motion.div>
-    );
-  };
+    </Motion.div>
+  );
+};
